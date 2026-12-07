@@ -1,0 +1,213 @@
+[2026-12-07 05:53:10.691] [INF] [default] [NkFontEmbedded.cpp:20475 in AddToAtlas] -> [NkFontEmbedded] Police 'Inter' chargee : 21px
+
+[2026-12-07 05:53:10.702] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():1381 glyphes rasterises, atlas 2048x2048, 2125 points non nuls
+
+[2026-12-07 05:53:10.710] [INF] [default] [NkFontEmbedded.cpp:20475 in AddToAtlas] -> [NkFontEmbedded] Police 'Inter' chargee : 17px
+
+[2026-12-07 05:53:10.719] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():1381 glyphes rasterises, atlas 1024x1024, 1493 points non nuls
+
+[2026-12-07 05:53:10.728] [INF] [default] [NkFontEmbedded.cpp:20475 in AddToAtlas] -> [NkFontEmbedded] Police 'Inter' chargee : 13px
+
+[2026-12-07 05:53:10.778] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():1381 glyphes rasterises, atlas 1024x1024, 956 points non nuls
+
+[2026-12-07 05:53:10.790] [INF] [default] [NkAppFonts.h:25 in NkLoadFallbackFonts] -> [NKCode] polices de repli : C:/Users/Julien BELIN/AppData/Local/Programs/NKCode/data/fonts/
+
+[2026-12-07 05:53:10.824] [WRN] [default] [NkContextFactory.cpp:46 in Create] -> [NkContextFactory][DBG] Create begin api=DirectX 11
+[2026-12-07 05:53:10.824] [INF] [default] [NkGpuPolicy.cpp:114 in ApplyPreContext] -> [NkGpuPolicy] api=DirectX 11 pref=Default vendor=Any adapterIndex=-1
+[2026-12-07 05:53:10.824] [WRN] [default] [NkContextFactory.cpp:95 in Create] -> [NkContextFactory][DBG] Context allocated ptr=0x20448000898
+[2026-12-07 05:53:10.824] [WRN] [default] [NkContextFactory.cpp:97 in Create] -> [NkContextFactory][DBG] Initialize begin
+[2026-12-07 05:53:10.998] [INF] [default] [NkDX11Context.cpp:208 in CreateDeviceAndSwapchain] -> [NkDX11] D3D11CreateDevice OK with 11_1+ (chosen FL=0xB000)
+
+[2026-12-07 05:53:10.998] [INF] [default] [NkDX11Context.cpp:242 in CreateDeviceAndSwapchain] -> [NkDX11] Using adapter #0 vendor=0x10DE device=0x139A
+
+[2026-12-07 05:53:11.043] [INF] [default] [NkDX11Context.cpp:269 in CreateDeviceAndSwapchain] -> [NkDX11] Device+Swapchain OK (feature level B000, VRAM 4055 MB)
+
+[2026-12-07 05:53:11.045] [INF] [default] [NkDX11Context.cpp:144 in Initialize] -> [NkDX11] Ready a?" DirectX 11 | VRAM 4055 MB
+
+[2026-12-07 05:53:11.045] [WRN] [default] [NkContextFactory.cpp:103 in Create] -> [NkContextFactory][DBG] Initialize success
+[2026-12-07 05:53:11.045] [INF] [default] [NkContextFactory.cpp:105 in Create] -> [NkContextFactory] Context created: DirectX 11
+
+[2026-12-07 05:53:11.045] [INF] [default] [NkRenderer2DFactory.cpp:39 in Create] -> [NkRenderer2DFactory] Creating 2D renderer for API: DirectX 11
+[2026-12-07 05:53:11.053] [INF] [default] [NkDX11Renderer2D.cpp:317 in Initialize] -> [NkDX11-2D] Initialized
+[2026-12-07 05:53:11.053] [INF] [default] [NkRenderer2DFactory.cpp:102 in Create] -> [NkRenderer2DFactory] 2D renderer created: DirectX 11
+[2026-12-07 05:53:11.062] [INF] [default] [NkFontEmbedded.cpp:20475 in AddToAtlas] -> [NkFontEmbedded] Police 'Inter' chargee : 16px
+
+[2026-12-07 05:53:11.069] [INF] [default] [NkFontEmbedded.cpp:20475 in AddToAtlas] -> [NkFontEmbedded] Police 'DejaVuSansMono' chargee : 16px
+
+[2026-12-07 05:53:11.070] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:/Users/Julien BELIN/AppData/Local/Programs/NKCode/data/fonts/NotoSans-Regular.ttf(569208o)
+
+[2026-12-07 05:53:11.075] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:/Users/Julien BELIN/AppData/Local/Programs/NKCode/data/fonts/NotoSansSC-Regular.ttf(10559284o)
+
+[2026-12-07 05:53:11.355] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():32023 glyphes rasterises, atlas 4096x4096, 51198 points non nuls
+
+[2026-12-07 05:53:11.552] [INF] [default] [NkFontEmbedded.cpp:20475 in AddToAtlas] -> [NkFontEmbedded] Police 'DejaVuSansMono' chargee : 15px
+
+[2026-12-07 05:53:11.562] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():2045 glyphes rasterises, atlas 1024x1024, 1598 points non nuls
+
+[2026-12-07 05:53:11.578] [INF] [default] [NkFontEmbedded.cpp:20475 in AddToAtlas] -> [NkFontEmbedded] Police 'DejaVuSansMono' chargee : 15px
+
+[2026-12-07 05:53:11.588] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():2045 glyphes rasterises, atlas 1024x1024, 1598 points non nuls
+
+[2026-12-07 05:53:11.601] [INF] [default] [: in ] -> [nkcode] dossier de l'executable : C:/Users/Julien BELIN/AppData/Local/Programs/NKCode
+[2026-12-07 05:53:11.602] [INF] [default] [: in ] -> [nkcode] emplacement : C:\Users\Julien BELIN\AppData\Local\NKCode\emplacement.cfg (deja a jour)
+[2026-12-07 05:53:11.602] [INF] [default] [: in ] -> [nkcode] Jenga EMBARQUE actif (aucun Python systeme requis)
+[2026-12-07 05:53:11.605] [INF] [default] [: in ] -> [nkcode] constructions : Jenga embarque, dans NKCode (aucun Python a installer)
+[2026-12-07 05:53:11.611] [INF] [default] [NkAppIcons.h:238 in NkChargerJeuIcones] -> [NKCode] textures (logo, icones) : C:/Users/Julien BELIN/AppData/Local/Programs/NKCode/data/textures/
+
+[2026-12-07 05:53:11.627] [INF] [default] [NkAppIcons.h:252 in NkChargerJeuIcones] -> [NKCode] jeu d'icones ? actuel ? (Actuel) catalogue : C:/Users/Julien BELIN/AppData/Local/Programs/NKCode/data/textures/icon/
+
+[2026-12-07 05:53:11.627] [INF] [default] [NkAppIcons.h:252 in NkChargerJeuIcones] -> [NKCode] jeu d'icones ? pastilles ? (Pastilles) integre : C:/Users/Julien BELIN/AppData/Local/Programs/NKCode/data/extensions/pastilles/
+
+[2026-12-07 05:53:11.627] [INF] [default] [NkAppIcons.h:252 in NkChargerJeuIcones] -> [NKCode] jeu d'icones ? trait ? (Trait) catalogue : C:/Users/Julien BELIN/AppData/Local/Programs/NKCode/data/extensions/trait/
+
+[2026-12-07 05:53:11.806] [INF] [default] [: in ] -> [flags] fichier seul (sans workspace Jenga) : C:/Users/Julien BELIN/AppData/Local/Programs/NKCode/tools/compilers/llvm-mingw/bin/clang++.exe
+[2026-12-07 05:53:11.893] [INF] [default] [: in ] -> [term] nouveau terminal: Windows PowerShell
+[2026-12-07 05:53:11.936] [INF] [default] [: in ] -> [lsp] clangd lance, initialize envoye (C:/Users/Julien BELIN/AppData/Local/Programs/NKCode/tools/compilers/llvm-mingw/bin/clangd.exe)
+[2026-12-07 05:53:11.936] [INF] [default] [: in ] -> [lsp] clangd PRET (initialise)
+[2026-12-07 05:53:11.962] [INF] [default] [NkFontEmbedded.cpp:20475 in AddToAtlas] -> [NkFontEmbedded] Police 'Inter' chargee : 15px
+
+[2026-12-07 05:53:11.972] [INF] [default] [NkFontEmbedded.cpp:20475 in AddToAtlas] -> [NkFontEmbedded] Police 'DejaVuSansMono' chargee : 15px
+
+[2026-12-07 05:53:11.973] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:/Users/Julien BELIN/AppData/Local/Programs/NKCode/data/fonts/NotoSans-Regular.ttf(569208o)
+
+[2026-12-07 05:53:11.980] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:/Users/Julien BELIN/AppData/Local/Programs/NKCode/data/fonts/NotoSansSC-Regular.ttf(10559284o)
+
+[2026-12-07 05:53:12.319] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():32023 glyphes rasterises, atlas 4096x4096, 45836 points non nuls
+
+[2026-12-07 05:53:12.609] [INF] [default] [: in ] -> [term] demarre dans: G:/J10VENDEUREMBOUTEILLAGES
+[2026-12-07 05:53:37.517] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:/Users/Julien BELIN/AppData/Local/Programs/NKCode/data/fonts/visionneuses/Inter_28pt-Regular.ttf(342484o)
+
+[2026-12-07 05:53:37.532] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:\Windows\Fonts\seguisym.ttf(2514056o)
+
+[2026-12-07 05:53:37.545] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():2152 glyphes rasterises, atlas 1024x1024, 1607 points non nuls
+
+[2026-12-07 05:53:37.585] [INF] [default] [NkFontEmbedded.cpp:20475 in AddToAtlas] -> [NkFontEmbedded] Police 'DejaVuSansMono' chargee : 15px
+
+[2026-12-07 05:53:37.599] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():2045 glyphes rasterises, atlas 1024x1024, 1598 points non nuls
+
+[2026-12-07 05:53:37.608] [INF] [default] [: in ] -> [ac] index projet PRET: 0 types, 0 membres, 1 fonctions
+[2026-12-07 05:56:04.877] [INF] [default] [: in ] -> [lsp] 0 diagnostic(s) <- G:\J10VENDEUREMBOUTEILLAGES\jeu10\vendeurembouteillage2D\src\main.cpp
+[2026-12-07 06:23:30.804] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:/Users/Julien BELIN/AppData/Local/Programs/NKCode/data/fonts/visionneuses/Inter_28pt-SemiBold.ttf(343244o)
+
+[2026-12-07 06:23:30.806] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:\Windows\Fonts\seguisym.ttf(2514056o)
+
+[2026-12-07 06:23:30.820] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():2152 glyphes rasterises, atlas 1024x1024, 2025 points non nuls
+
+[2026-12-07 06:23:30.846] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:/Users/Julien BELIN/AppData/Local/Programs/NKCode/data/fonts/visionneuses/Inter_28pt-SemiBold.ttf(343244o)
+
+[2026-12-07 06:23:30.847] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:\Windows\Fonts\seguisym.ttf(2514056o)
+
+[2026-12-07 06:23:30.861] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():2152 glyphes rasterises, atlas 1024x1024, 1560 points non nuls
+
+[2026-12-07 06:23:30.890] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:/Users/Julien BELIN/AppData/Local/Programs/NKCode/data/fonts/visionneuses/Inter_28pt-Medium.ttf(342808o)
+
+[2026-12-07 06:23:30.892] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:\Windows\Fonts\seguisym.ttf(2514056o)
+
+[2026-12-07 06:23:30.904] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():2152 glyphes rasterises, atlas 1024x1024, 1498 points non nuls
+
+[2026-12-07 06:23:30.915] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:/Users/Julien BELIN/AppData/Local/Programs/NKCode/data/fonts/visionneuses/Inter_28pt-SemiBold.ttf(343244o)
+
+[2026-12-07 06:23:30.917] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:\Windows\Fonts\seguisym.ttf(2514056o)
+
+[2026-12-07 06:23:30.930] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():2152 glyphes rasterises, atlas 1024x1024, 1981 points non nuls
+
+[2026-12-07 06:23:30.941] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:/Users/Julien BELIN/AppData/Local/Programs/NKCode/data/fonts/visionneuses/Inter_28pt-SemiBold.ttf(343244o)
+
+[2026-12-07 06:23:30.943] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:\Windows\Fonts\seguisym.ttf(2514056o)
+
+[2026-12-07 06:23:30.955] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():2152 glyphes rasterises, atlas 1024x1024, 1424 points non nuls
+
+[2026-12-07 06:23:30.968] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:/Users/Julien BELIN/AppData/Local/Programs/NKCode/data/fonts/visionneuses/Inter_28pt-Regular.ttf(342484o)
+
+[2026-12-07 06:23:30.969] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:\Windows\Fonts\seguisym.ttf(2514056o)
+
+[2026-12-07 06:23:30.982] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():2152 glyphes rasterises, atlas 1024x1024, 1521 points non nuls
+
+[2026-12-07 06:23:58.219] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:\Windows\Fonts\consola.ttf(453088o)
+
+[2026-12-07 06:23:58.221] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:\Windows\Fonts\seguisym.ttf(2514056o)
+
+[2026-12-07 06:23:58.234] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():2308 glyphes rasterises, atlas 1024x1024, 1590 points non nuls
+
+[2026-12-07 06:23:58.278] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:/Users/Julien BELIN/AppData/Local/Programs/NKCode/data/fonts/visionneuses/Inter_28pt-Bold.ttf(343972o)
+
+[2026-12-07 06:23:58.280] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:\Windows\Fonts\seguisym.ttf(2514056o)
+
+[2026-12-07 06:23:58.296] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():2152 glyphes rasterises, atlas 2048x2048, 2475 points non nuls
+
+[2026-12-07 06:23:58.374] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:\Windows\Fonts\georgiaz.ttf(211780o)
+
+[2026-12-07 06:23:58.375] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:\Windows\Fonts\seguisym.ttf(2514056o)
+
+[2026-12-07 06:23:58.383] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():1119 glyphes rasterises, atlas 1024x1024, 1026 points non nuls
+
+[2026-12-07 06:23:58.393] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:/Users/Julien BELIN/AppData/Local/Programs/NKCode/data/fonts/visionneuses/Inter_28pt-Medium.ttf(342808o)
+
+[2026-12-07 06:23:58.394] [INF] [default] [NkFontAtlas.cpp:259 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:\Windows\Fonts\seguisym.ttf(2514056o)
+
+[2026-12-07 06:23:58.408] [INF] [default] [NkFontAtlas.cpp:621 in Build] -> [NkFontAtlas] Build():2152 glyphes rasterises, atlas 1024x1024, 2012 points non nuls
+
+[2026-12-07 06:28:34.004] [INF] [default] [NkEditorShell.cpp:272 in NkDetecterGel] -> [portes] l'entree du corps est masquee depuis 2000.02 ms : porte(s) C(menu ctx shell)+R(saisie reservee) ; popupDepth 0 ; sources ouvertes : aucune que NKCode sache nommer
+[2026-12-07 06:28:37.603] [WRN] [default] [NkEditorShell.cpp:299 in NkDetecterGel] -> [gel] LE CORPS NE REPOND PLUS : 336 image(s) (5598.51 ms) sans que rien bouge, 3 geste(s) ignore(s) -- porte(s) : C(menu ctx shell)+R(saisie reservee) ; popupDepth 0 ; activeId libre ; focus texte non ; drag titre non ; sources ouvertes : aucune que NKCode sache nommer
+[2026-12-07 06:32:27.757] [INF] [default] [: in ] -> [hover] 'connectes' L11:C40 -> ordinateurs connectes
+[2026-12-07 06:41:23.610] [INF] [default] [: in ] -> [hover] 'Lorsque' L60:C0 -> (rien)
+[2026-12-07 06:41:45.753] [INF] [default] [: in ] -> [hover] 'Repondre' L16:C0 -> (rien)
+[2026-12-07 06:41:52.166] [INF] [default] [: in ] -> [hover] 'Joueur' L32:C0 -> (rien)
+[2026-12-07 06:41:53.150] [INF] [default] [: in ] -> [hover] 'Joueur' L32:C0 -> (rien)
+[2026-12-07 06:41:56.416] [INF] [default] [: in ] -> [hover] 'Joueur' L36:C0 -> (rien)
+[2026-12-07 06:41:57.598] [INF] [default] [: in ] -> [hover] 'Joueur' L36:C0 -> (rien)
+[2026-12-07 06:42:06.912] [INF] [default] [: in ] -> [hover] 'Chaque' L48:C0 -> (rien)
+[2026-12-07 06:42:08.061] [INF] [default] [: in ] -> [hover] 'Lorsque' L60:C0 -> (rien)
+[2026-12-07 06:42:09.661] [INF] [default] [: in ] -> [hover] 'decompte' L64:C3 -> Un decompte
+[2026-12-07 06:43:46.278] [INF] [default] [: in ] -> [hover] 'Le' L102:C0 -> (rien)
+[2026-12-07 06:43:52.993] [INF] [default] [: in ] -> [hover] 'enregistrer' -> (commentaire/chaine)
+[2026-12-07 06:44:20.749] [INF] [default] [: in ] -> [hover] 'monnaie' L52:C50 -> la monnaie
+[2026-12-07 06:44:41.243] [INF] [default] [: in ] -> [hover] 'sauvegardee' L124:C41 -> partie sauvegardee
+[2026-12-07 06:44:43.775] [INF] [default] [: in ] -> [hover] 'version' L124:C102 -> de version
+[2026-12-07 06:44:52.356] [INF] [default] [: in ] -> [hover] 'monnaie' L52:C50 -> la monnaie
+[2026-12-07 06:46:02.915] [INF] [default] [: in ] -> [hover] 'joueurs' L124:C4 -> Les joueurs
+[2026-12-07 06:46:21.142] [INF] [default] [: in ] -> [hover] 'etre' L73:C37 -> doivent etre
+[2026-12-07 06:47:01.312] [INF] [default] [: in ] -> [hover] 'stock' L99:C14 -> le stock
+[2026-12-07 06:47:07.810] [INF] [default] [: in ] -> [hover] 'Elements' L103:C6 -> (rien)
+[2026-12-07 06:47:08.843] [INF] [default] [: in ] -> [hover] 'Mode' L89:C6 -> (rien)
+[2026-12-07 06:47:11.143] [INF] [default] [: in ] -> [hover] 'stock' L71:C3 -> Le stock
+[2026-12-07 06:47:20.739] [INF] [default] [: in ] -> [hover] 'Joueur' L35:C4 -> (rien)
+[2026-12-07 06:47:22.355] [INF] [default] [: in ] -> [hover] 'Joueur' L35:C3 -> (rien)
+[2026-12-07 06:47:23.754] [INF] [default] [: in ] -> [hover] 'Joueur' L31:C4 -> (rien)
+[2026-12-07 06:47:25.303] [INF] [default] [: in ] -> [hover] 'Joueur' L31:C4 -> (rien)
+[2026-12-07 06:47:25.888] [INF] [default] [: in ] -> [hover] 'Joueur' L31:C3 -> (rien)
+[2026-12-07 06:50:18.679] [INF] [default] [: in ] -> [hover] 'grossiste' L39:C82 -> le grossiste
+[2026-12-07 06:50:20.644] [INF] [default] [: in ] -> [hover] 'des' L33:C31 -> vente des
+[2026-12-07 06:50:22.828] [INF] [default] [: in ] -> [hover] 'Joueur' L35:C3 -> (rien)
+[2026-12-07 06:50:24.160] [INF] [default] [: in ] -> [hover] 'Joueur' L35:C3 -> (rien)
+[2026-12-07 06:50:46.969] [INF] [default] [: in ] -> [hover] 'decompte' L63:C3 -> Un decompte
+[2026-12-07 06:51:02.897] [INF] [default] [: in ] -> [hover] 'Elements' L103:C6 -> (rien)
+[2026-12-07 06:51:10.145] [INF] [default] [: in ] -> [hover] 'jeu' L121:C3 -> Le jeu
+[2026-12-07 06:51:13.410] [INF] [default] [: in ] -> [hover] 'clients' L109:C29 -> des clients
+[2026-12-07 06:55:09.631] [INF] [default] [NkEditorShell.cpp:272 in NkDetecterGel] -> [portes] l'entree du corps est masquee depuis 2015.68 ms : porte(s) C(menu ctx shell)+R(saisie reservee) ; popupDepth 0 ; sources ouvertes : aucune que NKCode sache nommer
+[2026-12-07 06:57:44.562] [INF] [default] [: in ] -> [hover] 'fermeture' L85:C36 -> une fermeture
+[2026-12-07 06:58:09.869] [INF] [default] [: in ] -> [hover] 'ju' L3:C52 -> (rien)
+[2026-12-07 06:58:10.419] [INF] [default] [: in ] -> [hover] 'jul' L3:C52 -> (rien)
+[2026-12-07 06:58:11.902] [INF] [default] [: in ] -> [hover] 'julien' L3:C52 -> (rien)
+[2026-12-07 06:58:14.501] [INF] [default] [: in ] -> [hover] 'jeu' L9:C38 -> du jeu
+[2026-12-07 06:58:21.449] [INF] [default] [: in ] -> [hover] 'Membre' L3:C0 -> (rien)
+[2026-12-07 06:58:22.331] [INF] [default] [: in ] -> [hover] 'Membre' L3:C0 -> (rien)
+[2026-12-07 06:58:29.313] [INF] [default] [: in ] -> [hover] 'les' L35:C9 -> Afficher les
+[2026-12-07 06:58:31.795] [INF] [default] [: in ] -> [hover] 'Membre' L27:C0 -> (rien)
+[2026-12-07 06:58:32.661] [INF] [default] [: in ] -> [hover] 'Membre' L27:C0 -> (rien)
+[2026-12-07 06:58:45.632] [INF] [default] [: in ] -> [hover] 'personnages' L39:C30 -> des personnages
+[2026-12-07 06:58:51.072] [INF] [default] [: in ] -> [hover] 'Responsabilites' L47:C0 -> (rien)
+[2026-12-07 06:58:52.072] [INF] [default] [: in ] -> [hover] 'Responsabilites' L47:C0 -> (rien)
+[2026-12-07 06:58:56.520] [INF] [default] [: in ] -> [hover] 'sans' L73:C26 -> jeu sans
+[2026-12-07 06:59:21.578] [INF] [default] [: in ] -> [hover] 'fonctionnalites' L115:C11 -> les fonctionnalites
+[2026-12-07 06:59:37.123] [INF] [default] [: in ] -> [hover] 'ont' L125:C17 -> membres ont
+[2026-12-07 06:59:43.504] [INF] [default] [: in ] -> [hover] 'et' L125:C96 -> stable et
+[2026-12-07 09:00:15.547] [INF] [default] [: in ] -> [hover] 'Date' L5:C0 -> (rien)
+[2026-12-07 09:00:49.802] [INF] [default] [: in ] -> [hover] 'prevoyons' L70:C5 -> Nous prevoyons
+[2026-12-07 09:35:34.825] [INF] [default] [NkEditorShell.cpp:272 in NkDetecterGel] -> [portes] l'entree du corps est masquee depuis 2000.48 ms : porte(s) O(souris sur popup)+R(saisie reservee) ; popupDepth 1 ; sources ouvertes : question de fermeture
+[2026-12-07 09:35:36.356] [INF] [default] [NkEditorShell.cpp:227 in NkGelBilanSession] -> [gel] NKCode - IDE (Jenga) : 1 episode(s) signale(s) ; pire masquage continu de la session 525 image(s) (8747.33 ms), porte(s) C(menu ctx shell)+R(saisie reservee)
+[2026-12-07 09:35:36.880] [INF] [default] [NkEditorShell.cpp:1335 in Run] -> [entree] NKCode - IDE (Jenga) : 4 transition(s) de bouton arrivee(s) entre deux images et rendue(s) a l'image suivante (aucune perdue)
+[2026-12-07 09:35:36.880] [INF] [default] [NkEditorShell.cpp:1342 in Run] -> [repos] NKCode - IDE (Jenga) : 51711 image(s) a pleine cadence, 48558 image(s) de repos en 13345.2 s
+[2026-12-07 09:35:36.936] [INF] [default] [NkDX11Renderer2D.cpp:520 in Shutdown] -> [NkDX11-2D] Shutdown
+[2026-12-07 09:35:37.048] [INF] [default] [NkDX11Context.cpp:363 in Shutdown] -> [NkDX11] Shutdown OK
+

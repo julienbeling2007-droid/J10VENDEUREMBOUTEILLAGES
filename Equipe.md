@@ -1,6 +1,8 @@
-# 2. Répartition des modules
+# EQUIPE — AN2-J10: Les vendeurs des embouteillages
 
-## Membre 1 — Logique du jeu et gestion des données(julien)
+## 2. Répartition des modules
+
+### Membre 1 — Logique du jeu et gestion des données(julien)
 
 Responsable du dossier regles/.
 
@@ -24,7 +26,7 @@ Mettre en place le pas de temps fixe.
 
 Participer à la conception de la sauvegarde.
 
-## Membre 2 — Affichage et interface graphique(Akoa)
+### Membre 2 — Affichage et interface graphique(akoa)
 
 Responsable du dossier ecran/.
 
@@ -44,7 +46,7 @@ Créer les écrans de victoire, de défaite et de pause.
 
 Participer à la création des réglages du jeu.
 
-## Responsabilités partagées
+### Responsabilités partagées
 
 Dossier reseau/
 
@@ -88,7 +90,7 @@ Mesurer le temps d'image et la mémoire utilisée.
 
 Mesurer les performances du réseau.
 
-#  3. Organisation du travail
+## 3. Organisation du travail
 
 Les deux membres travaillent sur le même dépôt GitHub public.
 
@@ -106,7 +108,7 @@ Rédiger son journal de bord personnel dans journal/<matricule>.md.
 
 Expliquer et maîtriser le code de son module.
 
-# 4. Règles de collaboration
+## 4. Règles de collaboration
 
 Communiquer avant de modifier un module principalement géré par l'autre membre.
 
@@ -120,6 +122,6 @@ Documenter les décisions techniques dans DECISIONS.md.
 
 Déclarer les ressources externes et les aides utilisées dans CREDITS.md.
 
-# 5. Objectif commun
+## 5. Objectif commun
 
-Les deux membres ont pour objectif de livrer un jeu 2D coopératif complet, fonctionnel, stable et jouable sur deux ordinateurs en réseau local, conformément aux exigences du projet ANI-2053.
+Les deux membres ont pour objectif de livrer un jeu 2D coopératif complet, fonctionnel, stable et jouable sur deux ordinateurs en réseau local, conformément aux exigences du projet ANI-2053

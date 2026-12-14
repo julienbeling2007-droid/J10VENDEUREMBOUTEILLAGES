@@ -1,0 +1,36 @@
+# Journaux d'exécution (Nkentseu / Jenga)
+logs/
+*.log
+
+# Fichiers de compilation C++ et Jenga
+build/
+bin/
+obj/
+.jenga/
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+*.tlog
+*.lastbuildstate
+CMakeFiles/
+CMakeCache.txt
+
+# Environnement virtuel et cache Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Données lourdes et modèles IA
+data/
+*.npy
+*.npz
+*.keras
+*.h5
+
+# Configuration locale IDE (nkCODE / VS Code / Visual Studio)
+.vscode/
+.vs/
+.nkcode/

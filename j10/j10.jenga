@@ -10,8 +10,7 @@ with workspace("j10"):
     configurations(['Debug', 'Release'])
     targetoses([TargetOS.WINDOWS])
     targetarchs([TargetArch.X86_64])
-    useconfig("kits/NKCanvas/NKCanvas.jenga")
-    
+    useconfig("kits/NkCanvas/NkCanvas.jenga")
     # Default toolchain (auto-detected)
     # usetoolchain("host-gcc")
     

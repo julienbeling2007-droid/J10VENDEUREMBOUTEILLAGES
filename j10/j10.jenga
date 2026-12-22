@@ -27,3 +27,18 @@ with workspace("j10"):
     # Project: vendeurembouteillage2D (fichier .jenga separe, inclus)
     with include("vendeurembouteillage2D/vendeurembouteillage2D.jenga"):
         pass
+    with project("test_partie"):
+        consoleapp()
+        language("C++")
+        files(["tests/*.cpp", "regles/*.cpp", "regles/*.h"])
+        includedirs(["regles"])
+        dependson(["regles"])
+        usenkcanvas()
+        
+        with project("regles"):
+            staticlib()
+            language("C++")
+            includedirs(["regles" ])
+            files(["regles/*.cpp"])
+            usenkcanvas()
+

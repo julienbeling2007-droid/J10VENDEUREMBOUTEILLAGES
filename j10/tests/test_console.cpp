@@ -1,4 +1,4 @@
-#include "Inventory.h"
+#include "../regles/inventory.h"
 #include <iostream>
 
 int main()

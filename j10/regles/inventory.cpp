@@ -1,5 +1,5 @@
 
-#include "Inventory.h"
+#include "inventory.h"
 
 // Constructeur
 Inventory::Inventory() noexcept

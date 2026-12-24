@@ -34,3 +34,5 @@ data/
 .vscode/
 .vs/
 .nkcode/
+# kits
+kits/

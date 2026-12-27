@@ -10,7 +10,7 @@ with workspace("j10"):
     configurations(['Debug', 'Release'])
     targetoses([TargetOS.WINDOWS])
     targetarchs([TargetArch.X86_64])
-    useconfig("kits/NkCanvas/NkCanvas.jenga")
+    loadkit("NKCanvasReseau")
     # Default toolchain (auto-detected)
     # usetoolchain("host-gcc")
     
@@ -33,12 +33,12 @@ with workspace("j10"):
         files(["tests/*.cpp", "regles/*.cpp", "regles/*.h"])
         includedirs(["regles"])
         dependson(["regles"])
-        usenkcanvas()
+        usenkcanvasreseau()
         
         with project("regles"):
             staticlib()
             language("C++")
             includedirs(["regles" ])
             files(["regles/*.cpp"])
-            usenkcanvas()
+            usenkcanvasreseau()
 

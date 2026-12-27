@@ -4,7 +4,7 @@
 
 #include "NKCore/NkTypes.h"
 
-#include "Inventory.h"
+#include "inventory.h"
 #include "CashRegister.h"
 #include "Player.h"
 #include "Client.h"

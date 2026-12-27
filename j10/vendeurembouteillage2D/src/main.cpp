@@ -1,4 +1,5 @@
 #include <iostream>
+#include"NKLogger/NkLog.h"
 #include "../../regles/Player.h"
 #include "../../regles/Client.h"
 
@@ -17,7 +18,7 @@ int main()
              2
          );
 
-    std::cout << "Vendeur 1\n";
+    logger.Info( "Vendeur 1\n");
     std::cout << "X : " << player1.getX() << '\n';
     std::cout << "Y : " << player1.getY() << '\n';
 

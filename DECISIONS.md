@@ -57,3 +57,23 @@ Nous prévoyons de tester le fonctionnement du jeu sur deux ordinateurs connect�
 ### 6. Conclusion
 
 Le choix du réseau local est retenu pour permettre aux deux vendeurs de collaborer sur deux machines différentes tout en partageant le même univers de jeu.
+
+
+## Décision : écriture de la sauvegarde (semaine du 21 au 27 décembre)
+
+**Date :** 27 décembre 2026
+**Problème :** si le jeu est fermé brutalement pendant l'écriture,
+le fichier de sauvegarde peut rester incomplet et illisible.
+
+**Option A :** écrire directement dans le fichier de sauvegarde.
+Simple, mais une coupure peut détruire l'ancienne sauvegarde.
+
+**Option B :** écrire un fichier temporaire, puis remplacer
+l'ancienne sauvegarde par ce fichier une fois l'écriture finie.
+Un peu plus de code, mais l'ancienne version reste disponible
+pendant l'écriture.
+
+**Choix :** option B.
+**Raison :** le sujet demande de ne pas perdre plus que les
+dernières secondes de jeu après une fermeture brutale.
+**État :** décision prise, code et essai encore à faire.

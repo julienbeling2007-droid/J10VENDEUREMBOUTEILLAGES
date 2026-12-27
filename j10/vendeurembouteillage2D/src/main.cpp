@@ -1,47 +1,47 @@
+
 #include <iostream>
 #include"NKLogger/NkLog.h"
 #include "../../regles/Player.h"
 #include "../../regles/Client.h"
+#include "../../regles/Game.h"
 
 int main()
 {
-    Player player1(1, 100.0f, 200.0f);
-    Player player2(2, 300.0f, 200.0f);
+    Game game;
 
-    player1.move(10.0f, 5.0f);
-    player2.move(-20.0f, 0.0f);
-    Client client1(
-             1,
-             150.0f,
-             200.0f,
-             Inventory::Product::Water,
-             2
-         );
+    game.initialize();
 
     logger.Info( "Vendeur 1\n");
     std::cout << "X : " << player1.getX() << '\n';
     std::cout << "Y : " << player1.getY() << '\n';
+    Client client(
+        1,
+        150.0f,
+        200.0f,
+        Inventory::Product::Water,
+        2
+    );
 
-    std::cout << "\nVendeur 2\n";
-    std::cout << "X : " << player2.getX() << '\n';
-    std::cout << "Y : " << player2.getY() << '\n';
+    std::cout << "Stock initial : "
+              << game.getInventory().getStock(
+                  Inventory::Product::Water
+              ) << '\n';
 
-      std::cout << "Identifiant : " << client1.getId() << '\n';
+    bool success = game.sell(client);
 
-      std::cout << "Position X : " << client1.getX() << '\n';
+    std::cout << "Vente reussie : " << success << '\n';
 
-      std::cout << "Position Y : " << client1.getY() << '\n';
+    std::cout << "Stock restant : "
+              << game.getInventory().getStock(
+                  Inventory::Product::Water
+              ) << '\n';
 
-      std::cout << "Quantite demandee : "
-                << client1.getRequestedQuantity() << '\n';
+    std::cout << "Argent dans la caisse : "
+              << game.getCashRegister().getBalance()
+              << " FCFA\n";
 
-      std::cout << "Client present : "
-                << client1.isPresent() << '\n';
-
-      client1.leave();
-
-      std::cout << "Client present apres depart : "
-                << client1.isPresent() << '\n';
+    std::cout << "Client present : "
+              << client.isPresent() << '\n';
 
     return 0;
 }

@@ -1,5 +1,15 @@
 #include "Client.h"
 
+Client::Client() noexcept
+    : m_id(0),
+      m_x(0.0f),
+      m_y(0.0f),
+      m_product(Inventory::Product::Water),
+      m_quantity(0),
+      m_present(false)
+{
+}
+
 Client::Client(
     nkentseu::nk_uint32 id,
     nkentseu::nk_float32 x,

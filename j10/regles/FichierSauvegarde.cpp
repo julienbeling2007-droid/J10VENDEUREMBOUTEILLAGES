@@ -4,62 +4,139 @@
 using nkentseu::NkFile;
 using nkentseu::NkFileMode;
 using nkentseu::NkString;
+using nkentseu::nk_uint8;
 
 bool sauverFichier(
     const char* chemin,
     const Inventory& stock,
-    const CashRegister& caisse)
+    const CashRegister& caisse,
+    const Player (&joueurs)[2],
+    const Client (&clients)[10]
+) noexcept
 {
+    if (chemin == nullptr)
+        return false;
+
     NkString temporaire(chemin);
     temporaire += ".tmp";
+
     NkString secours(chemin);
     secours += ".bak";
 
-    nkentseu::nk_uint8 octets[SAUVEGARDE_TAILLE];
-    ecrirePartie(stock, caisse, octets);
+    nk_uint8 octets[SAUVEGARDE_TAILLE];
+
+    if (!ecrirePartie(stock, caisse, joueurs, clients, octets))
+        return false;
 
     {
-        NkFile fichier(temporaire.CStr(), NkFileMode::NK_WRITE_BINARY);
-        if (!fichier.IsOpen() ||
-            fichier.Write(octets, SAUVEGARDE_TAILLE) != SAUVEGARDE_TAILLE)
+        NkFile fichier(
+            temporaire.CStr(),
+            NkFileMode::NK_WRITE_BINARY
+        );
+
+        if (!fichier.IsOpen())
             return false;
+
+        if (fichier.Write(octets, SAUVEGARDE_TAILLE)
+            != SAUVEGARDE_TAILLE)
+        {
+            return false;
+        }
+
         fichier.Flush();
-    }   // le fichier est fermé ici
+    }
 
     if (NkFile::Exists(chemin))
     {
-        if (NkFile::Exists(secours.CStr()) && !NkFile::Delete(secours.CStr()))
-            return false;
+        if (NkFile::Exists(secours.CStr()))
+        {
+            if (!NkFile::Delete(secours.CStr()))
+            {
+                NkFile::Delete(temporaire.CStr());
+                return false;
+            }
+        }
+
         if (!NkFile::Move(chemin, secours.CStr()))
+        {
+            NkFile::Delete(temporaire.CStr());
             return false;
+        }
     }
 
-    return NkFile::Move(temporaire.CStr(), chemin);
+    if (!NkFile::Move(temporaire.CStr(), chemin))
+    {
+        if (NkFile::Exists(secours.CStr()) &&
+            !NkFile::Exists(chemin))
+        {
+            NkFile::Move(secours.CStr(), chemin);
+        }
+
+        return false;
+    }
+
+    return true;
 }
 
-static bool lireUn(
-    const char* chemin, Inventory& stock, CashRegister& caisse)
+static bool lireUnFichier(
+    const char* chemin,
+    Inventory& stock,
+    CashRegister& caisse,
+    Player (&joueurs)[2],
+    Client (&clients)[10]
+) noexcept
 {
     NkFile fichier(chemin, NkFileMode::NK_READ_BINARY);
-    if (!fichier.IsOpen() || fichier.GetSize() != SAUVEGARDE_TAILLE)
+
+    if (!fichier.IsOpen())
         return false;
 
-    nkentseu::nk_uint8 octets[SAUVEGARDE_TAILLE];
-    if (fichier.Read(octets, SAUVEGARDE_TAILLE) != SAUVEGARDE_TAILLE)
+    if (fichier.GetSize() != SAUVEGARDE_TAILLE)
         return false;
 
-    return lirePartie(octets, SAUVEGARDE_TAILLE, stock, caisse);
+    nk_uint8 octets[SAUVEGARDE_TAILLE];
+
+    if (fichier.Read(octets, SAUVEGARDE_TAILLE)
+        != SAUVEGARDE_TAILLE)
+    {
+        return false;
+    }
+
+    return lirePartie(
+        octets,
+        SAUVEGARDE_TAILLE,
+        stock,
+        caisse,
+        joueurs,
+        clients
+    );
 }
 
 bool chargerFichier(
     const char* chemin,
     Inventory& stock,
-    CashRegister& caisse)
+    CashRegister& caisse,
+    Player (&joueurs)[2],
+    Client (&clients)[10]
+) noexcept
 {
-    if (lireUn(chemin, stock, caisse))
+    if (chemin == nullptr)
+        return false;
+
+    if (lireUnFichier(
+        chemin, stock, caisse, joueurs, clients))
+    {
         return true;
+    }
 
     NkString secours(chemin);
     secours += ".bak";
-    return lireUn(secours.CStr(), stock, caisse);
+
+    return lireUnFichier(
+        secours.CStr(),
+        stock,
+        caisse,
+        joueurs,
+        clients
+    );
 }

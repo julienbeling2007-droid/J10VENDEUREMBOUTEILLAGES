@@ -3,19 +3,20 @@
 
 #include "Sauvegarde.h"
 
-// Écrit la partie dans un fichier temporaire, puis le met en place.
-// L'ancienne sauvegarde est gardée sous <chemin>.bak
 bool sauverFichier(
     const char* chemin,
     const Inventory& stock,
-    const CashRegister& caisse
-);
+    const CashRegister& caisse,
+    const Player (&joueurs)[2],
+    const Client (&clients)[10]
+) noexcept;
 
-// Lit <chemin>, ou à défaut <chemin>.bak
 bool chargerFichier(
     const char* chemin,
     Inventory& stock,
-    CashRegister& caisse
-);
+    CashRegister& caisse,
+    Player (&joueurs)[2],
+    Client (&clients)[10]
+) noexcept;
 
 #endif

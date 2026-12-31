@@ -1,4 +1,5 @@
 
+#include "NkLogger/NkLog.h"
 #include <iostream>
 #include"NKLogger/NkLog.h"
 #include "../../regles/Player.h"

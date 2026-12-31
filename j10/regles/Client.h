@@ -7,6 +7,7 @@
 class Client
 {
 public:
+ Client() noexcept;
 
     Client(
         nkentseu::nk_uint32 id,

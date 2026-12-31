@@ -5,6 +5,7 @@
 #include "../regles/Client.h"
 #include "../regles/Sauvegarde.h"
 #include "../regles/FichierSauvegarde.h"
+#include "NKFileSystem/NkFile.h"
 
 #include <iostream>
 
@@ -357,6 +358,129 @@ static bool testSauvegardeFichier()
 }
 
 
+static bool testRecuperationBackup()
+{
+    std::cout << "\n=== TEST RECUPERATION BACKUP ===\n";
+
+    const char* chemin = "test_recuperation.dat";
+
+    // Préparer les joueurs
+    Player joueurs[2] = {
+        Player(1, 100.0f, 200.0f),
+        Player(2, 300.0f, 400.0f)
+    };
+
+    Client clients[10] = {};
+
+    // ----------------------------------------
+    // 1. Première sauvegarde : 20 eaux, 500 FCFA
+    // ----------------------------------------
+
+    Inventory stock1;
+    CashRegister caisse1;
+
+    caisse1.deposit(500);
+
+    if (!sauverFichier(
+        chemin, stock1, caisse1, joueurs, clients))
+    {
+        std::cout << "ECHEC : premiere sauvegarde.\n";
+        return false;
+    }
+
+    // ----------------------------------------
+    // 2. Deuxième sauvegarde : 10 eaux, 1000 FCFA
+    // ----------------------------------------
+
+    Inventory stock2;
+    CashRegister caisse2;
+
+    stock2.sell(Inventory::Product::Water, 10);
+    caisse2.deposit(1000);
+
+    if (!sauverFichier(
+        chemin, stock2, caisse2, joueurs, clients))
+    {
+        std::cout << "ECHEC : deuxieme sauvegarde.\n";
+        return false;
+    }
+
+    // À ce stade :
+    // fichier principal = 10 eaux, 1000 FCFA
+    // fichier .bak = 20 eaux, 500 FCFA
+
+    // ----------------------------------------
+    // 3. Corrompre le fichier principal
+    // ----------------------------------------
+
+    {
+        nkentseu::NkFile fichier(
+            chemin,
+            nkentseu::NkFileMode::NK_WRITE_BINARY
+        );
+
+        if (!fichier.IsOpen())
+        {
+            std::cout << "ECHEC : ouverture pour corruption.\n";
+            return false;
+        }
+
+        nkentseu::nk_uint8 octetCorrompu = 255;
+
+        if (fichier.Write(&octetCorrompu, 1) != 1)
+        {
+            std::cout << "ECHEC : corruption du fichier.\n";
+            return false;
+        }
+
+        fichier.Flush();
+    }
+
+    // ----------------------------------------
+    // 4. Essayer de charger la sauvegarde
+    // ----------------------------------------
+
+    Inventory stockRelu;
+    CashRegister caisseRelue;
+
+    Player joueursRelus[2] = {
+        Player(1, 0.0f, 0.0f),
+        Player(2, 0.0f, 0.0f)
+    };
+
+    Client clientsRelus[10] = {};
+
+    if (!chargerFichier(
+        chemin,
+        stockRelu,
+        caisseRelue,
+        joueursRelus,
+        clientsRelus))
+    {
+        std::cout << "ECHEC : restauration du backup.\n";
+        return false;
+    }
+
+    // ----------------------------------------
+    // 5. Vérifier que le backup a été restauré
+    // ----------------------------------------
+
+    if (
+        stockRelu.getStock(Inventory::Product::Water) != 20 ||
+        caisseRelue.getBalance() != 500
+    )
+    {
+        std::cout << "ECHEC : mauvaises donnees restaurees.\n";
+        return false;
+    }
+
+    std::cout << "OK : recuperation depuis le fichier .bak.\n";
+
+    return true;
+}
+
+
+
 // ============================================================
 // PROGRAMME PRINCIPAL DES TESTS
 // ============================================================
@@ -380,6 +504,8 @@ int main()
         std::cout << "\nRESULTAT : ECHEC.\n";
         return 1;
     }
+      if (!testRecuperationBackup())
+        return 1;
 
     std::cout << "\n====================================\n";
     std::cout << " TOUS LES TESTS SONT REUSSIS !\n";

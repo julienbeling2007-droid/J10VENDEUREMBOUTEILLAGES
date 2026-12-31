@@ -4,16 +4,19 @@
 #include "../regles/Player.h"
 #include "../regles/Client.h"
 #include "../regles/Sauvegarde.h"
+#include "../regles/FichierSauvegarde.h"
 
 #include <iostream>
 
-// Vérifier que toute la partie est sauvegardée et restaurée.
+// ============================================================
+// TEST 1 : SAUVEGARDE ET RESTAURATION EN MEMOIRE
+// ============================================================
+
 static bool testSauvegarde()
 {
-    // ------------------------------------
-    // 1. Préparer la partie initiale
-    // ------------------------------------
+    std::cout << "\n=== TEST SAUVEGARDE EN MEMOIRE ===\n";
 
+    // Préparation du stock et de la caisse
     Inventory stock;
     CashRegister caisse;
 
@@ -22,8 +25,8 @@ static bool testSauvegarde()
 
     caisse.deposit(750);
 
-    Player joueurs[2] =
-    {
+    // Préparation des joueurs
+    Player joueurs[2] = {
         Player(1, 100.0f, 200.0f),
         Player(2, 300.0f, 400.0f)
     };
@@ -31,54 +34,53 @@ static bool testSauvegarde()
     joueurs[0].setActive(true);
     joueurs[1].setActive(false);
 
-    Client clients[10];
+    // Préparation des clients
+    Client clients[10] = {};
 
     clients[0] = Client(
         1,
         150.0f,
-        250.0f,
+        200.0f,
         Inventory::Product::Water,
         2
     );
 
     clients[1] = Client(
         2,
-        350.0f,
-        450.0f,
+        250.0f,
+        300.0f,
         Inventory::Product::Peanuts,
         3
     );
 
-    // ------------------------------------
-    // 2. Effectuer la sauvegarde
-    // ------------------------------------
-
+    // Tableau qui recevra les données sauvegardées
     nkentseu::nk_uint8 octets[SAUVEGARDE_TAILLE];
 
-    if (!ecrirePartie(stock, caisse, joueurs, clients, octets))
+    // Écriture en mémoire
+    if (!ecrirePartie(
+        stock,
+        caisse,
+        joueurs,
+        clients,
+        octets
+    ))
+    {
+        std::cout << "ECHEC : ecriture en memoire.\n";
         return false;
+    }
 
-    // ------------------------------------
-    // 3. Préparer une partie de réception
-    // ------------------------------------
-
+    // Préparation des objets qui recevront les données
     Inventory stockRelu;
     CashRegister caisseRelue;
 
-    // Les identifiants des joueurs doivent correspondre
-    // à ceux enregistrés dans la sauvegarde.
-    Player joueursRelus[2] =
-    {
+    Player joueursRelus[2] = {
         Player(1, 0.0f, 0.0f),
         Player(2, 0.0f, 0.0f)
     };
 
-    Client clientsRelus[10];
+    Client clientsRelus[10] = {};
 
-    // ------------------------------------
-    // 4. Charger la sauvegarde
-    // ------------------------------------
-
+    // Lecture en mémoire
     if (!lirePartie(
         octets,
         SAUVEGARDE_TAILLE,
@@ -88,76 +90,79 @@ static bool testSauvegarde()
         clientsRelus
     ))
     {
+        std::cout << "ECHEC : lecture en memoire.\n";
         return false;
     }
 
-    // ------------------------------------
-    // 5. Vérifier les stocks et la caisse
-    // ------------------------------------
-
-    if (stockRelu.getStock(Inventory::Product::Water) != 17)
+    // Vérification du stock et de la caisse
+    if (
+        stockRelu.getStock(Inventory::Product::Water) != 17 ||
+        stockRelu.getStock(Inventory::Product::Peanuts) != 20 ||
+        stockRelu.getStock(Inventory::Product::Tissues) != 25 ||
+        caisseRelue.getBalance() != 750
+    )
+    {
+        std::cout << "ECHEC : stock ou caisse incorrect.\n";
         return false;
+    }
 
-    if (stockRelu.getStock(Inventory::Product::Peanuts) != 20)
-        return false;
-
-    if (stockRelu.getStock(Inventory::Product::Tissues) != 25)
-        return false;
-
-    if (caisseRelue.getBalance() != 750)
-        return false;
-
-    // ------------------------------------
-    // 6. Vérifier les vendeurs
-    // ------------------------------------
-
-    if (joueursRelus[0].getX() != 100.0f ||
+    // Vérification du premier joueur
+    if (
+        joueursRelus[0].getX() != 100.0f ||
         joueursRelus[0].getY() != 200.0f ||
-        !joueursRelus[0].isActive())
+        !joueursRelus[0].isActive()
+    )
     {
+        std::cout << "ECHEC : joueur 1 incorrect.\n";
         return false;
     }
 
-    if (joueursRelus[1].getX() != 300.0f ||
+    // Vérification du deuxième joueur
+    if (
+        joueursRelus[1].getX() != 300.0f ||
         joueursRelus[1].getY() != 400.0f ||
-        joueursRelus[1].isActive())
+        joueursRelus[1].isActive()
+    )
     {
+        std::cout << "ECHEC : joueur 2 incorrect.\n";
         return false;
     }
 
-    // ------------------------------------
-    // 7. Vérifier les clients
-    // ------------------------------------
-
-    if (!clientsRelus[0].isPresent() ||
+    // Vérification du premier client
+    if (
+        !clientsRelus[0].isPresent() ||
         clientsRelus[0].getId() != 1 ||
-        clientsRelus[0].getRequestedProduct() !=
-            Inventory::Product::Water ||
-        clientsRelus[0].getRequestedQuantity() != 2)
+        clientsRelus[0].getRequestedProduct() != Inventory::Product::Water ||
+        clientsRelus[0].getRequestedQuantity() != 2
+    )
     {
+        std::cout << "ECHEC : client 1 incorrect.\n";
         return false;
     }
 
-    if (!clientsRelus[1].isPresent() ||
+    // Vérification du deuxième client
+    if (
+        !clientsRelus[1].isPresent() ||
         clientsRelus[1].getId() != 2 ||
-        clientsRelus[1].getRequestedProduct() !=
-            Inventory::Product::Peanuts ||
-        clientsRelus[1].getRequestedQuantity() != 3)
+        clientsRelus[1].getRequestedProduct() != Inventory::Product::Peanuts ||
+        clientsRelus[1].getRequestedQuantity() != 3
+    )
     {
+        std::cout << "ECHEC : client 2 incorrect.\n";
         return false;
     }
 
-    // Les emplacements restants doivent être libres.
-    for (nkentseu::nk_uint32 i = 2; i < 10; ++i)
+    // Vérification des emplacements de clients restants
+    for (nkentseu::nk_uint8 i = 2; i < 10; ++i)
     {
         if (clientsRelus[i].isPresent())
+        {
+            std::cout << "ECHEC : emplacement client incorrect.\n";
             return false;
+        }
     }
 
-    // ------------------------------------
-    // 8. Vérifier le rejet d'une mauvaise taille
-    // ------------------------------------
-
+    // Test d'une taille incorrecte
     if (lirePartie(
         octets,
         SAUVEGARDE_TAILLE - 1,
@@ -167,13 +172,11 @@ static bool testSauvegarde()
         clientsRelus
     ))
     {
+        std::cout << "ECHEC : taille incorrecte acceptee.\n";
         return false;
     }
 
-    // ------------------------------------
-    // 9. Vérifier le rejet d'une mauvaise version
-    // ------------------------------------
-
+    // Test d'une version incorrecte
     octets[4] = 2;
 
     if (lirePartie(
@@ -185,48 +188,202 @@ static bool testSauvegarde()
         clientsRelus
     ))
     {
+        std::cout << "ECHEC : version incorrecte acceptee.\n";
         return false;
     }
+
+    std::cout << "OK : sauvegarde en memoire.\n";
 
     return true;
 }
 
-// ------------------------------------
-// Programme de test
-// ------------------------------------
+
+// ============================================================
+// TEST 2 : SAUVEGARDE ET RESTAURATION SUR LE DISQUE
+// ============================================================
+
+static bool testSauvegardeFichier()
+{
+    std::cout << "\n=== TEST SAUVEGARDE SUR DISQUE ===\n";
+
+    const char* chemin = "test_sauvegarde.dat";
+
+    // Préparation du stock et de la caisse
+    Inventory stock;
+    CashRegister caisse;
+
+    stock.sell(Inventory::Product::Water, 3);
+    stock.restock(Inventory::Product::Tissues, 5);
+
+    caisse.deposit(750);
+
+    // Préparation des joueurs
+    Player joueurs[2] = {
+        Player(1, 100.0f, 200.0f),
+        Player(2, 300.0f, 400.0f)
+    };
+
+    joueurs[0].setActive(true);
+    joueurs[1].setActive(false);
+
+    // Préparation des clients
+    Client clients[10] = {};
+
+    clients[0] = Client(
+        1,
+        150.0f,
+        200.0f,
+        Inventory::Product::Water,
+        2
+    );
+
+    clients[1] = Client(
+        2,
+        250.0f,
+        300.0f,
+        Inventory::Product::Peanuts,
+        3
+    );
+
+    // 1. Sauvegarder les données sur le disque
+    if (!sauverFichier(
+        chemin,
+        stock,
+        caisse,
+        joueurs,
+        clients
+    ))
+    {
+        std::cout << "ECHEC : sauvegarde sur disque.\n";
+        return false;
+    }
+
+    std::cout << "Fichier sauvegarde avec succes.\n";
+
+    // 2. Créer de nouveaux objets pour recevoir les données
+    Inventory stockRelu;
+    CashRegister caisseRelue;
+
+    Player joueursRelus[2] = {
+        Player(1, 0.0f, 0.0f),
+        Player(2, 0.0f, 0.0f)
+    };
+
+    Client clientsRelus[10] = {};
+
+    // 3. Charger les données depuis le disque
+    if (!chargerFichier(
+        chemin,
+        stockRelu,
+        caisseRelue,
+        joueursRelus,
+        clientsRelus
+    ))
+    {
+        std::cout << "ECHEC : chargement depuis le disque.\n";
+        return false;
+    }
+
+    std::cout << "Fichier charge avec succes.\n";
+
+    // 4. Vérifier le stock et la caisse
+    if (
+        stockRelu.getStock(Inventory::Product::Water) != 17 ||
+        stockRelu.getStock(Inventory::Product::Peanuts) != 20 ||
+        stockRelu.getStock(Inventory::Product::Tissues) != 25 ||
+        caisseRelue.getBalance() != 750
+    )
+    {
+        std::cout << "ECHEC : stock ou caisse incorrect.\n";
+        return false;
+    }
+
+    // 5. Vérifier les joueurs
+    if (
+        joueursRelus[0].getX() != 100.0f ||
+        joueursRelus[0].getY() != 200.0f ||
+        !joueursRelus[0].isActive()
+    )
+    {
+        std::cout << "ECHEC : joueur 1 incorrect.\n";
+        return false;
+    }
+
+    if (
+        joueursRelus[1].getX() != 300.0f ||
+        joueursRelus[1].getY() != 400.0f ||
+        joueursRelus[1].isActive()
+    )
+    {
+        std::cout << "ECHEC : joueur 2 incorrect.\n";
+        return false;
+    }
+
+    // 6. Vérifier les clients
+    if (
+        !clientsRelus[0].isPresent() ||
+        clientsRelus[0].getId() != 1 ||
+        clientsRelus[0].getRequestedProduct() != Inventory::Product::Water ||
+        clientsRelus[0].getRequestedQuantity() != 2
+    )
+    {
+        std::cout << "ECHEC : client 1 incorrect.\n";
+        return false;
+    }
+
+    if (
+        !clientsRelus[1].isPresent() ||
+        clientsRelus[1].getId() != 2 ||
+        clientsRelus[1].getRequestedProduct() != Inventory::Product::Peanuts ||
+        clientsRelus[1].getRequestedQuantity() != 3
+    )
+    {
+        std::cout << "ECHEC : client 2 incorrect.\n";
+        return false;
+    }
+
+    for (nkentseu::nk_uint8 i = 2; i < 10; ++i)
+    {
+        if (clientsRelus[i].isPresent())
+        {
+            std::cout << "ECHEC : emplacement client incorrect.\n";
+            return false;
+        }
+    }
+
+    std::cout << "OK : sauvegarde sur disque.\n";
+
+    return true;
+}
+
+
+// ============================================================
+// PROGRAMME PRINCIPAL DES TESTS
+// ============================================================
 
 int main()
 {
-    Inventory inventory;
+    std::cout << "====================================\n";
+    std::cout << "    TESTS DU SYSTEME DE SAUVEGARDE\n";
+    std::cout << "====================================\n";
 
-    std::cout << "Stock initial : "
-              << inventory.getStock(
-                     Inventory::Product::Water
-                 )
-              << '\n';
+    // Test de la sauvegarde en mémoire
+    if (!testSauvegarde())
+    {
+        std::cout << "\nRESULTAT : ECHEC.\n";
+        return 1;
+    }
 
-    inventory.sell(Inventory::Product::Water, 3);
+    // Test de la sauvegarde sur disque
+    if (!testSauvegardeFichier())
+    {
+        std::cout << "\nRESULTAT : ECHEC.\n";
+        return 1;
+    }
 
-    std::cout << "Stock apres vente : "
-              << inventory.getStock(
-                     Inventory::Product::Water
-                 )
-              << '\n';
+    std::cout << "\n====================================\n";
+    std::cout << " TOUS LES TESTS SONT REUSSIS !\n";
+    std::cout << "====================================\n";
 
-    inventory.restock(Inventory::Product::Water, 10);
-
-    std::cout << "Stock apres reapprovisionnement : "
-              << inventory.getStock(
-                     Inventory::Product::Water
-                 )
-              << '\n';
-
-    const bool ok = testSauvegarde();
-
-    std::cout << (ok
-        ? "Sauvegarde complete : OK"
-        : "Sauvegarde complete : ECHEC")
-        << '\n';
-
-    return ok ? 0 : 1;
+    return 0;
 }
